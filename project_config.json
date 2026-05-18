@@ -1,0 +1,33 @@
+{
+  "repo": "incident-graph-replay-local",
+  "package": "incident_graph_replay_local",
+  "cli": "incident-graph",
+  "company": "BigPanda",
+  "title": "Incident Graph Replay Local",
+  "tagline": "Offline agentic ITOps incident-correlation replay with root-cause and change-risk scoring.",
+  "problem": "Agentic ITOps needs replayable proof that incidents are correlated correctly before L1 actions automate response.",
+  "project": "incident-graph-replay",
+  "plan_slug": "bigpanda",
+  "scenario": "incident",
+  "fixture_count": 180,
+  "clean_count": 40,
+  "metrics": [
+    "correlation_precision",
+    "root_cause_rank",
+    "change_link_rate",
+    "automation_safety"
+  ],
+  "failure_modes": [
+    "false_correlation",
+    "missed_change",
+    "unsafe_runbook",
+    "sla_risk_blindspot"
+  ],
+  "wow": "A bridge-call timeline compresses hundreds of alerts into one causal incident graph with replayable evidence.",
+  "sources": [
+    "https://www.bigpanda.io/",
+    "https://docs.bigpanda.io/en/bigpanda-aiops.html",
+    "https://docs.bigpanda.io/en/l1-agent.html",
+    "https://arxiv.org/abs/2605.12729"
+  ]
+}
