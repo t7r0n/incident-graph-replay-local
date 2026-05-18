@@ -1,36 +1,21 @@
 # Incident Graph Replay Local
 
-Offline agentic ITOps incident-correlation replay with root-cause and change-risk scoring.
-
-This is a local-first, synthetic-data prototype inspired by a company-specific project plan for **BigPanda**. It is built to demonstrate the engineering shape of `incident-graph-replay` without private data, credentials, external APIs, or hosted services.
-
-## Why it matters
-
 Agentic ITOps needs replayable proof that incidents are correlated correctly before L1 actions automate response.
 
-## What it does
+The demo hook is concrete: A bridge-call timeline compresses hundreds of alerts into one causal incident graph with replayable evidence.
 
-- Generates deterministic synthetic `incident` scenarios.
-- Scores each scenario against domain-specific quality gates.
-- Produces evidence-backed findings for realistic failure modes.
-- Writes a static dashboard, JSON reports, benchmark output, and a portable demo pack.
-- Exposes a JSONL tool loop for local agent integration.
+## Engineering target
 
-## Metrics
+Offline agentic ITOps incident-correlation replay with root-cause and change-risk scoring.
 
-- `correlation_precision`
-- `root_cause_rank`
-- `change_link_rate`
-- `automation_safety`
+## How it works
 
-## Failure modes
+- Seeds `incident` fixtures for `incident-graph-replay` with both normal operations and faulted paths.
+- Computes `correlation_precision`, `root_cause_rank`, `change_link_rate`, and `automation_safety` from deterministic inputs so the result can be reproduced exactly.
+- Stress-tests `false_correlation`, `missed_change`, `unsafe_runbook`, and `sla_risk_blindspot` as named failure classes rather than vague edge cases.
+- Packages `Incident Graph Replay Local` artifacts for code review, live demo, and regression comparison.
 
-- `false_correlation`
-- `missed_change`
-- `unsafe_runbook`
-- `sla_risk_blindspot`
-
-## Quickstart
+## Run the system
 
 ```bash
 uv sync --extra dev
@@ -42,7 +27,7 @@ uv run incident-graph benchmark --iterations 100
 uv run incident-graph export-demo-pack
 ```
 
-## Expected outputs
+## Evidence to inspect
 
 - `data/scenarios.json`
 - `outputs/summary.json`
@@ -62,6 +47,6 @@ uv run incident-graph verify
 uv run incident-graph benchmark --iterations 100
 ```
 
-## Demo hook
+## Data boundary
 
-A bridge-call timeline compresses hundreds of alerts into one causal incident graph with replayable evidence.
+Every example in `incident-graph-replay-local` is fabricated for repeatability. Generated outputs are rebuildable artifacts, not source material.
